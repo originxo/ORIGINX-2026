@@ -1,0 +1,294 @@
+<!-- kontakt.html - KONTAKT (Contact Page) -->
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Begär en kostnadsfri offert från EnklareBud. Fyll i formuläret och vi återkommer med en tydlig budoffert.">
+  <title>Kontakt – Begär offert – EnklareBud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="page-loading"><div class="page-loading__spinner"></div></div>
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="index.html" class="header__logo">
+        <svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#22c55e"/><path d="M8 16l4 4 12-12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Enklare<span>Bud</span>
+      </a>
+      <nav class="header__nav">
+        <ul class="header__links">
+          <li><a href="index.html" class="header__link">Hem</a></li>
+          <li><a href="tjanster.html" class="header__link">Tjänster</a></li>
+          <li><a href="om.html" class="header__link">Om</a></li>
+          <li><a href="platser.html" class="header__link">Platser</a></li>
+          <li><a href="kontakt.html" class="header__link active">Kontakt</a></li>
+        </ul>
+        <a href="kontakt.html" class="btn btn--primary header__cta">Begär Offert</a>
+      </nav>
+      <button class="hamburger" aria-label="Meny"><span class="hamburger__line"></span><span class="hamburger__line"></span><span class="hamburger__line"></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu__overlay"></div>
+  <nav class="mobile-menu">
+    <ul class="mobile-menu__links">
+      <li><a href="index.html" class="mobile-menu__link">Hem</a></li>
+      <li><a href="tjanster.html" class="mobile-menu__link">Tjänster</a></li>
+      <li><a href="om.html" class="mobile-menu__link">Om oss</a></li>
+      <li><a href="platser.html" class="mobile-menu__link">Platser</a></li>
+      <li><a href="kontakt.html" class="mobile-menu__link">Kontakt</a></li>
+    </ul>
+    <a href="kontakt.html" class="btn btn--primary mobile-menu__cta">Begär Offert</a>
+  </nav>
+
+  <!-- ═══ PAGE HERO ═══ -->
+  <section class="page-hero">
+    <div class="page-hero__bg">
+      <div class="page-hero__shape page-hero__shape--1 parallax-element"></div>
+      <div class="page-hero__shape page-hero__shape--2 parallax-element"></div>
+    </div>
+    <div class="container">
+      <div class="page-hero__content">
+        <span class="section__label">Kontakta oss</span>
+        <h1 class="page-hero__title">Begär offert</h1>
+        <p class="page-hero__subtitle">Fyll i formuläret så återkommer vi med en tydlig och kostnadsfri offert.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT SECTION ═══ -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-layout">
+        <!-- Form -->
+        <div class="form-card reveal-left">
+          <div class="form-card__inner">
+            <h2 class="form-card__title">Skicka din förfrågan</h2>
+            <form id="contactForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="name">Namn *</label>
+                  <input type="text" id="name" class="form-input" placeholder="Ditt namn" required>
+                </div>
+                <div class="form-group">
+                  <label for="phone">Telefonnummer *</label>
+                  <input type="tel" id="phone" class="form-input" placeholder="07X XXX XX XX" required>
+                </div>
+                <div class="form-group">
+                  <label for="email">E-post *</label>
+                  <input type="email" id="email" class="form-input" placeholder="din@epost.se" required>
+                </div>
+                <div class="form-group">
+                  <label for="date">Önskat datum</label>
+                  <input type="date" id="date" class="form-input">
+                </div>
+                <div class="form-group">
+                  <label for="pickup">Upphämtningsadress *</label>
+                  <input type="text" id="pickup" class="form-input" placeholder="Varifrån ska paketet hämtas?" required>
+                </div>
+                <div class="form-group">
+                  <label for="delivery">Leveransadress *</label>
+                  <input type="text" id="delivery" class="form-input" placeholder="Vart ska paketet levereras?" required>
+                </div>
+                <div class="form-group form-group--full">
+                  <label for="what">Vad ska levereras? *</label>
+                  <input type="text" id="what" class="form-input" placeholder="Beskriv kort vad som ska levereras" required>
+                </div>
+                <div class="form-group form-group--full">
+                  <label for="message">Meddelande</label>
+                  <textarea id="message" class="form-input" placeholder="Övrig information eller önskemål..." rows="4"></textarea>
+                </div>
+                <div class="form-group form-group--full form-submit">
+                  <button type="submit" class="btn btn--primary btn--large" style="width:100%;">
+                    Skicka förfrågan
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Success Message -->
+          <div class="form-success">
+            <div class="form-success__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3 class="form-success__title">Tack för din förfrågan!</h3>
+            <p>Vi har mottagit din förfrågan och återkommer så snart som möjligt med en kostnadsfri offert.</p>
+          </div>
+        </div>
+
+        <!-- Info Card -->
+        <div class="info-card reveal-right">
+          <h3 class="info-card__title">Kontaktuppgifter</h3>
+
+          <div class="info-card__item">
+            <div class="info-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <p class="info-card__label">Telefon</p>
+              <p class="info-card__text">0760 77 75 77</p>
+            </div>
+          </div>
+
+          <div class="info-card__item">
+            <div class="info-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <p class="info-card__label">Adress</p>
+              <p class="info-card__text">Hejargatan 1,<br>632 22 Eskilstuna</p>
+            </div>
+          </div>
+
+          <div class="info-card__item">
+            <div class="info-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <p class="info-card__label">Svarstid</p>
+              <p class="info-card__text">Inom 24 timmar</p>
+            </div>
+          </div>
+
+          <div class="info-card__item" style="margin-bottom: 0;">
+            <div class="info-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div>
+              <p class="info-card__label">Kostnad</p>
+              <p class="info-card__text">Kostnadsfri offert</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FAQ ═══ -->
+  <section class="section section--gray">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label reveal">Frågor &amp; svar</span>
+        <h2 class="section__title reveal stagger-1">Vanliga frågor</h2>
+        <p class="section__subtitle reveal stagger-2">Här hittar du svar på de vanligaste frågorna om våra tjänster.</p>
+      </div>
+
+      <div class="faq-list reveal">
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            Hur snabbt får jag en offert?
+            <span class="faq-question__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer__inner">
+              Vanligtvis återkommer vi med de första svaren inom 24 timmar. Vi strävar alltid efter att ge dig en tydlig och heltäckande offert så snabbt som möjligt.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            Är leverantörerna pålitliga?
+            <span class="faq-question__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer__inner">
+              Ja, vi samarbetar med seriösa och kontrollerade aktörer. Alla leverantörer i vårt nätverk har genomgått en kvalitetsgranskning för att säkerställa pålitlig service.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            Kostar det något att använda EnklareBud?
+            <span class="faq-question__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer__inner">
+              Nej, tjänsten är gratis och du förbinder dig inte till något. Du betalar först när du har valt en lösning som passar dig och godkänt offerten.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <button class="faq-question">
+            Måste jag välja någon av offerterna?
+            <span class="faq-question__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer__inner">
+              Nej, du väljer själv om du vill gå vidare. Det finns ingen press eller skyldighet att boka en leverans efter att du har fått din offert.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#22c55e"/><path d="M8 16l4 4 12-12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Enklare<span>Bud</span>
+          </div>
+          <p class="footer__desc">Snabba, enkla och pålitliga budlösningar.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="footer__social" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="footer__social" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__heading">Sidor</h4>
+          <ul class="footer__links">
+            <li><a href="index.html" class="footer__link">Hem</a></li>
+            <li><a href="tjanster.html" class="footer__link">Tjänster</a></li>
+            <li><a href="om.html" class="footer__link">Om oss</a></li>
+            <li><a href="platser.html" class="footer__link">Platser</a></li>
+            <li><a href="kontakt.html" class="footer__link">Kontakt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Kontakt</h4>
+          <div class="footer__contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>0760 77 75 77</span>
+          </div>
+          <div class="footer__contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Hejargatan 1,<br>632 22 Eskilstuna</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2024 EnklareBud. Alla rättigheter förbehållna.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

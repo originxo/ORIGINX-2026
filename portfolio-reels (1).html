@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Portfolio — Videograf</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+:root {
+  --bg:#080808; --surface:#111; --border:rgba(255,255,255,0.08);
+  --text:#f0ede8; --muted:rgba(240,237,232,0.45);
+  --accent:#c8a96e; --accent-dim:rgba(200,169,110,0.15);
+}
+html,body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; height:100%; overflow:hidden; }
+
+.app { display:flex; height:100vh; max-width:1200px; margin:0 auto; }
+
+/* SIDEBAR */
+.sidebar {
+  width:280px; flex-shrink:0; border-right:0.5px solid var(--border);
+  display:flex; flex-direction:column; padding:48px 32px 32px; overflow-y:auto;
+}
+.brand-eyebrow { font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+.brand-name { font-family:'Playfair Display',serif; font-size:28px; font-weight:700; line-height:1.15; }
+.brand-tagline { margin-top:12px; font-size:12px; color:var(--muted); line-height:1.6; margin-bottom:48px; }
+
+.sidebar-nav { display:flex; flex-direction:column; gap:2px; margin-bottom:40px; }
+.nav-item {
+  display:flex; align-items:center; gap:12px; padding:10px 12px;
+  border-radius:8px; cursor:pointer; font-size:13px; color:var(--muted);
+  border:none; background:none; width:100%; text-align:left; transition:all 0.15s;
+}
+.nav-item:hover { background:rgba(255,255,255,0.04); color:var(--text); }
+.nav-item.active { background:var(--accent-dim); color:var(--accent); }
+.nav-dot { width:6px; height:6px; border-radius:50%; background:currentColor; flex-shrink:0; }
+
+.sidebar-stats { margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.stat-card { background:var(--surface); border:0.5px solid var(--border); border-radius:10px; padding:14px 12px; }
+.stat-num { font-size:20px; font-weight:600; color:var(--accent); line-height:1; margin-bottom:4px; }
+.stat-label { font-size:10px; color:var(--muted); letter-spacing:0.05em; }
+
+.contact-btn {
+  margin-top:16px; width:100%; padding:12px; background:var(--accent);
+  color:#080808; border:none; border-radius:8px; font-size:13px;
+  font-weight:600; cursor:pointer; transition:opacity 0.15s;
+}
+.contact-btn:hover { opacity:0.88; }
+
+/* FEED */
+.feed-wrap { flex:1; overflow-y:scroll; scroll-snap-type:y mandatory; scrollbar-width:none; position:relative; }
+.feed-wrap::-webkit-scrollbar { display:none; }
+
+/* REEL */
+.reel { height:100vh; scroll-snap-align:start; position:relative; overflow:hidden; background:#0a0a0a; display:flex; align-items:stretch; }
+.reel video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.reel::after {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.4) 40%, transparent 70%),
+              linear-gradient(to bottom, rgba(8,8,8,0.5) 0%, transparent 25%);
+  z-index:2; pointer-events:none;
+}
+
+/* UPLOAD ZONE */
+.upload-zone {
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; z-index:1; gap:16px;
+  cursor:pointer; transition:background 0.2s;
+}
+.upload-zone:hover { background:rgba(200,169,110,0.05); }
+.upload-zone.drag-over { background:rgba(200,169,110,0.12); }
+.upload-icon {
+  width:72px; height:72px; border-radius:50%;
+  border:1.5px dashed rgba(200,169,110,0.5);
+  display:flex; align-items:center; justify-content:center;
+  transition:border-color 0.2s;
+}
+.upload-zone:hover .upload-icon, .upload-zone.drag-over .upload-icon { border-color:var(--accent); }
+.upload-icon svg { width:28px; height:28px; stroke:var(--accent); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.upload-text { font-size:13px; color:var(--muted); text-align:center; line-height:1.6; }
+.upload-text strong { color:var(--accent); font-weight:500; display:block; font-size:15px; margin-bottom:4px; }
+.upload-sub { font-size:11px; color:rgba(240,237,232,0.25); letter-spacing:0.05em; }
+.file-input { display:none; }
+
+/* thumbnail preview strip */
+.thumb-strip {
+  position:absolute; top:20px; left:50%; transform:translateX(-50%);
+  display:flex; gap:8px; z-index:5; pointer-events:none;
+}
+.thumb {
+  width:40px; height:40px; border-radius:6px; object-fit:cover;
+  border:1.5px solid var(--accent); opacity:0.85;
+}
+
+/* remove button */
+.remove-btn {
+  position:absolute; top:16px; right:16px; z-index:10;
+  background:rgba(0,0,0,0.6); border:0.5px solid rgba(255,255,255,0.15);
+  border-radius:50%; width:34px; height:34px; display:none;
+  align-items:center; justify-content:center; cursor:pointer;
+}
+.remove-btn svg { width:14px; height:14px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; }
+.reel.has-video .remove-btn { display:flex; }
+.reel.has-video .upload-zone { display:none; }
+
+/* REEL CONTENT */
+.reel-body {
+  position:absolute; bottom:0; left:0; right:80px;
+  padding:40px 36px; z-index:3;
+}
+.reel-category {
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:10px; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:14px;
+}
+.reel-category::before { content:''; display:block; width:20px; height:1px; background:var(--accent); }
+.reel-title { font-family:'Playfair Display',serif; font-size:34px; font-weight:700; line-height:1.15; margin-bottom:12px; max-width:480px; }
+.reel-desc { font-size:13px; color:rgba(240,237,232,0.6); line-height:1.65; max-width:420px; margin-bottom:20px; }
+.reel-meta { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.meta-tag { font-size:11px; padding:5px 12px; border:0.5px solid rgba(255,255,255,0.15); border-radius:20px; color:var(--muted); }
+.reel-year { font-size:11px; color:var(--muted); margin-left:auto; }
+
+/* editable fields */
+[contenteditable] { outline:none; cursor:text; }
+[contenteditable]:hover { background:rgba(255,255,255,0.04); border-radius:4px; }
+[contenteditable]:focus { background:rgba(200,169,110,0.08); border-radius:4px; box-shadow:0 0 0 1px rgba(200,169,110,0.3); }
+[contenteditable]:empty::before { content:attr(data-placeholder); opacity:0.35; }
+
+/* SIDE ACTIONS */
+.reel-actions {
+  position:absolute; right:0; top:0; bottom:0; width:80px;
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:flex-end; padding-bottom:44px; gap:24px; z-index:3;
+}
+.act-btn { display:flex; flex-direction:column; align-items:center; gap:5px; background:none; border:none; cursor:pointer; }
+.act-icon {
+  width:44px; height:44px; border-radius:50%;
+  background:rgba(255,255,255,0.07); border:0.5px solid rgba(255,255,255,0.1);
+  display:flex; align-items:center; justify-content:center;
+  transition:background 0.15s, transform 0.1s; backdrop-filter:blur(6px);
+}
+.act-btn:active .act-icon { transform:scale(0.88); }
+.act-btn.saved .act-icon { background:var(--accent-dim); border-color:var(--accent); }
+.act-btn.saved .act-icon svg { stroke:var(--accent); }
+.act-label { font-size:10px; color:var(--muted); }
+.act-icon svg { width:18px; height:18px; stroke:rgba(240,237,232,0.8); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+
+/* ADD REEL BUTTON */
+.add-reel-btn {
+  height:100vh; scroll-snap-align:start; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:16px;
+  border:1.5px dashed rgba(255,255,255,0.08); cursor:pointer;
+  transition:background 0.2s;
+}
+.add-reel-btn:hover { background:rgba(200,169,110,0.04); }
+.add-reel-btn .add-circle {
+  width:64px; height:64px; border-radius:50%;
+  border:1.5px solid rgba(200,169,110,0.4);
+  display:flex; align-items:center; justify-content:center;
+}
+.add-reel-btn .add-circle svg { width:26px; height:26px; stroke:var(--accent); fill:none; stroke-width:1.8; stroke-linecap:round; }
+.add-reel-btn span { font-size:13px; color:var(--muted); }
+
+/* SCROLL HINT */
+.scroll-hint {
+  position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  z-index:3; opacity:0.4; animation:bounce 2s ease-in-out infinite; pointer-events:none;
+}
+.scroll-hint svg { width:16px; height:16px; stroke:var(--text); fill:none; stroke-width:2; stroke-linecap:round; }
+.scroll-hint span { font-size:9px; letter-spacing:0.15em; text-transform:uppercase; }
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+/* PROGRESS DOTS */
+.progress-dots { position:fixed; right:92px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:8px; z-index:50; }
+.pdot { width:3px; height:3px; border-radius:50%; background:rgba(255,255,255,0.25); transition:all 0.3s; cursor:pointer; }
+.pdot.active { background:var(--accent); height:20px; border-radius:2px; }
+
+/* TOAST */
+.toast {
+  position:fixed; bottom:32px; left:50%;
+  transform:translateX(-50%) translateY(12px);
+  background:rgba(20,20,20,0.95); border:0.5px solid var(--border);
+  color:var(--text); padding:10px 20px; border-radius:20px; font-size:12px;
+  opacity:0; transition:all 0.2s; z-index:200; white-space:nowrap; pointer-events:none;
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+@media(max-width:768px) {
+  .sidebar { display:none; }
+  .reel-title { font-size:26px; }
+  .reel-body { padding:28px 20px; right:68px; }
+  .progress-dots { right:74px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div>
+      <div class="brand-eyebrow">Portfolio</div>
+      <div class="brand-name" contenteditable data-placeholder="Ditt namn">Visual Stories</div>
+      <div class="brand-tagline" contenteditable data-placeholder="Kort bio...">Videograf &amp; filmskapare baserad i Stockholm. Berättar historier genom rörlig bild.</div>
+    </div>
+    <nav class="sidebar-nav" id="sideNav"></nav>
+    <div class="sidebar-stats">
+      <div class="stat-card"><div class="stat-num" contenteditable>48</div><div class="stat-label">Projekt</div></div>
+      <div class="stat-card"><div class="stat-num" contenteditable>12</div><div class="stat-label">År erfarenhet</div></div>
+      <div class="stat-card"><div class="stat-num" contenteditable>6</div><div class="stat-label">Priser</div></div>
+      <div class="stat-card"><div class="stat-num" contenteditable>30+</div><div class="stat-label">Kunder</div></div>
+    </div>
+    <button class="contact-btn" onclick="showToast('✉️ Öppnar kontaktformulär...')">Kontakta mig</button>
+  </aside>
+
+  <!-- FEED -->
+  <main class="feed-wrap" id="feed"></main>
+</div>
+
+<!-- DOTS -->
+<div class="progress-dots" id="dots"></div>
+<div class="toast" id="toastEl"></div>
+
+<script>
+const PROJECTS = [
+  { category:'Dokumentär',  title:'Röster från norr',          desc:'En intim berättelse om samiskt kulturarv och den kamp som pågår för att bevara ett språk och en livsstil hotad av modernisering.', tags:['52 min','4K','SVT'], year:'2024' },
+  { category:'Kommersiellt', title:'Volvo — Beyond the Road',  desc:'Reklamfilm för Volvos kampanj om hållbar mobilitet. Filmad på tre kontinenter under sex veckor med ett team på 18 personer.',   tags:['60 sek','Cinema DNG','Volvo Cars'], year:'2023' },
+  { category:'Musikvideo',   title:'Natt i Göteborg',          desc:'Musikvideo filmad på en enda natt i Göteborgs gator med analogt 16mm-material. Fick pris vid Swedish Music Video Awards.',        tags:['4 min','16mm','Warner Music'], year:'2023' },
+  { category:'Kortfilm',     title:'Den sista sommaren',       desc:'Prisbelönt kortfilm om tre vänner och en sommar som förändrar allt. Visades på Göteborg Film Festival och Rotterdam International.', tags:['22 min','Arri Alexa','GFF 2024'], year:'2024' },
+];
+
+const feed = document.getElementById('feed');
+const dotsEl = document.getElementById('dots');
+const navEl  = document.getElementById('sideNav');
+let current  = 0;
+
+function buildReels() {
+  feed.innerHTML = '';
+  dotsEl.innerHTML = '';
+  navEl.innerHTML  = '';
+
+  PROJECTS.forEach((p, i) => {
+    // reel
+    const sec = document.createElement('section');
+    sec.className = 'reel';
+    sec.dataset.idx = i;
+    sec.innerHTML = `
+      <video loop playsinline preload="none" style="display:none"></video>
+
+      <div class="upload-zone" id="zone${i}" onclick="triggerUpload(${i})">
+        <input class="file-input" type="file" accept="video/*" id="file${i}" onchange="loadVideo(${i}, this)">
+        <div class="upload-icon">
+          <svg viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+        </div>
+        <div class="upload-text">
+          <strong>Lägg till din video</strong>
+          Klicka eller dra och släpp filen hit
+        </div>
+        <div class="upload-sub">MP4 · MOV · WEBM</div>
+      </div>
+
+      <button class="remove-btn" id="removeBtn${i}" onclick="removeVideo(${i})" title="Ta bort video">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div class="reel-body">
+        <div class="reel-category" contenteditable data-placeholder="Kategori">${p.category}</div>
+        <h2 class="reel-title" contenteditable data-placeholder="Projekttitel">${p.title}</h2>
+        <p class="reel-desc" contenteditable data-placeholder="Beskrivning av projektet...">${p.desc}</p>
+        <div class="reel-meta">
+          ${p.tags.map(t=>`<span class="meta-tag" contenteditable>${t}</span>`).join('')}
+          <span class="reel-year" contenteditable>${p.year}</span>
+        </div>
+      </div>
+
+      <div class="reel-actions">
+        <button class="act-btn" onclick="toggleSave(this)">
+          <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="act-label">Spara</span>
+        </button>
+        <button class="act-btn" onclick="showToast('Länk kopierad!')">
+          <div class="act-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+          <span class="act-label">Dela</span>
+        </button>
+        <button class="act-btn" onclick="playPause(${i})">
+          <div class="act-icon" id="playIcon${i}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></div>
+          <span class="act-label">Spela</span>
+        </button>
+      </div>
+      ${i === 0 ? '<div class="scroll-hint"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg><span>Scrolla</span></div>' : ''}
+    `;
+
+    // drag & drop
+    const zone = sec.querySelector(`#zone${i}`);
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.classList.remove('drag-over');
+      const f = e.dataTransfer.files[0];
+      if (f && f.type.startsWith('video/')) applyVideo(i, f);
+    });
+
+    feed.appendChild(sec);
+
+    // dot
+    const d = document.createElement('div');
+    d.className = 'pdot' + (i===0?' active':'');
+    d.onclick = () => scrollToReel(i);
+    dotsEl.appendChild(d);
+
+    // nav item
+    const n = document.createElement('button');
+    n.className = 'nav-item' + (i===0?' active':'');
+    n.innerHTML = `<span class="nav-dot"></span> ${p.category}`;
+    n.onclick = () => scrollToReel(i);
+    navEl.appendChild(n);
+  });
+
+  // add new reel button
+  const addBtn = document.createElement('div');
+  addBtn.className = 'add-reel-btn';
+  addBtn.innerHTML = `<div class="add-circle"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span>Lägg till projekt</span>`;
+  addBtn.onclick = addReel;
+  feed.appendChild(addBtn);
+
+  initObserver();
+}
+
+function triggerUpload(i) {
+  document.getElementById('file' + i).click();
+}
+
+function loadVideo(i, input) {
+  const f = input.files[0];
+  if (f) applyVideo(i, f);
+}
+
+function applyVideo(i, file) {
+  const reel  = feed.querySelectorAll('.reel')[i];
+  const video = reel.querySelector('video');
+  const url   = URL.createObjectURL(file);
+  video.src   = url;
+  video.style.display = 'block';
+  video.muted = true;
+  video.play();
+  reel.classList.add('has-video');
+  showToast('✅ Video tillagd!');
+}
+
+function removeVideo(i) {
+  const reel  = feed.querySelectorAll('.reel')[i];
+  const video = reel.querySelector('video');
+  video.pause();
+  URL.revokeObjectURL(video.src);
+  video.src = '';
+  video.style.display = 'none';
+  reel.classList.remove('has-video');
+  document.getElementById('file' + i).value = '';
+}
+
+function playPause(i) {
+  const reel  = feed.querySelectorAll('.reel')[i];
+  const video = reel.querySelector('video');
+  if (!video.src) { showToast('Lägg till en video först'); return; }
+  if (video.paused) { video.play(); } else { video.pause(); }
+}
+
+function addReel() {
+  PROJECTS.push({ category:'Ny kategori', title:'Nytt projekt', desc:'Beskriv ditt projekt här...', tags:['Format','Kamera','Kund'], year:'2024' });
+  buildReels();
+  setTimeout(() => scrollToReel(PROJECTS.length - 1), 100);
+}
+
+function scrollToReel(i) {
+  const r = feed.querySelectorAll('.reel')[i];
+  if (r) r.scrollIntoView({ behavior:'smooth' });
+}
+
+let observer;
+function initObserver() {
+  if (observer) observer.disconnect();
+  observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      current = +e.target.dataset.idx;
+      document.querySelectorAll('.pdot').forEach((d,i) => d.classList.toggle('active', i===current));
+      document.querySelectorAll('.nav-item').forEach((n,i) => n.classList.toggle('active', i===current));
+      const v = e.target.querySelector('video');
+      if (v && v.src) v.play().catch(()=>{});
+    });
+  }, { threshold:0.6 });
+
+  feed.querySelectorAll('.reel').forEach(r => observer.observe(r));
+}
+
+function toggleSave(btn) {
+  btn.classList.toggle('saved');
+  showToast(btn.classList.contains('saved') ? '🔖 Sparat!' : 'Borttaget');
+}
+
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toastEl');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+buildReels();
+</script>
+</body>
+</html>

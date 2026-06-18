@@ -1,0 +1,288 @@
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #000; }
+.reels-container {
+  width: 100%;
+  height: 600px;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  background: #000;
+  position: relative;
+  border-radius: var(--border-radius-lg);
+}
+.reels-container::-webkit-scrollbar { display: none; }
+.reel {
+  width: 100%;
+  height: 600px;
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.reel-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120px;
+  filter: blur(60px);
+  opacity: 0.5;
+  transform: scale(1.5);
+}
+.reel-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 60px;
+  padding: 20px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+}
+.reel-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+}
+.username {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+.follow-btn {
+  background: transparent;
+  border: 1.5px solid #fff;
+  color: #fff;
+  border-radius: 6px;
+  padding: 3px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+.caption {
+  color: rgba(255,255,255,0.9);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.tags {
+  color: #60b4ff;
+  font-size: 13px;
+}
+.reel-actions {
+  position: absolute;
+  right: 12px;
+  bottom: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+}
+.action-btn i {
+  font-size: 26px;
+}
+.action-btn span {
+  font-size: 11px;
+  color: rgba(255,255,255,0.85);
+}
+.action-btn.liked i { color: #ff4465; }
+.center-emoji {
+  font-size: 80px;
+  position: relative;
+  z-index: 1;
+}
+.progress-dots {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 10;
+}
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.35);
+  transition: all 0.3s;
+}
+.dot.active {
+  background: #fff;
+  height: 16px;
+  border-radius: 2px;
+}
+</style>
+
+<h2 class="sr-only">Reels-scroll — bläddra vertikalt bland videor</h2>
+
+<div class="reels-container" id="reels">
+
+  <div class="www\ALL IN O .mp4" style="background:#111;">
+    <div class="www\ALL IN O .mp4">🌊</div>
+    <div class="center-emoji">🌊</div>
+    <div class="reel-actions">
+      <button class="action-btn liked" onclick="toggleLike(this,'1420')"><i class="ti ti-heart-filled"></i><span id="l1">1420</span></button>
+      <button class="action-btn"><i class="ti ti-message-circle"></i><span>284</span></button>
+      <button class="action-btn"><i class="ti ti-send"></i><span>Dela</span></button>
+      <button class="action-btn"><i class="ti ti-bookmark"></i><span>Spara</span></button>
+    </div>
+    <div class="reel-content">
+      <div class="reel-user">
+        <div class="avatar" style="background:#185FA5;">OA</div>
+        <span class="username">ocean.adventures</span>
+        <button class="follow-btn">Följ</button>
+      </div>
+      <div class="caption">Morgondyk i det klaraste vattnet 💙 Ingenting slår känslan</div>
+      <div class="tags">#hav #dykning #natur</div>
+    </div>
+  </div>
+
+  <div class="reel" style="background:#0a0a0a;">
+    <div class="reel-bg">🍜</div>
+    <div class="center-emoji">🍜</div>
+    <div class="reel-actions">
+      <button class="action-btn" onclick="toggleLike(this,'3891')"><i class="ti ti-heart"></i><span id="l2">3891</span></button>
+      <button class="action-btn"><i class="ti ti-message-circle"></i><span>512</span></button>
+      <button class="action-btn"><i class="ti ti-send"></i><span>Dela</span></button>
+      <button class="action-btn"><i class="ti ti-bookmark"></i><span>Spara</span></button>
+    </div>
+    <div class="reel-content">
+      <div class="reel-user">
+        <div class="avatar" style="background:#854F0B;">🍜</div>
+        <span class="username">street.food.asia</span>
+        <button class="follow-btn">Följ</button>
+      </div>
+      <div class="caption">Hemlagad ramen på 3 timmar — värt varje sekund 🔥</div>
+      <div class="tags">#mat #ramen #japanskt #recept</div>
+    </div>
+  </div>
+
+  <div class="reel" style="background:#0d0d0d;">
+    <div class="reel-bg">🏔️</div>
+    <div class="center-emoji">🏔️</div>
+    <div class="reel-actions">
+      <button class="action-btn" onclick="toggleLike(this,'7203')"><i class="ti ti-heart"></i><span id="l3">7203</span></button>
+      <button class="action-btn"><i class="ti ti-message-circle"></i><span>943</span></button>
+      <button class="action-btn"><i class="ti ti-send"></i><span>Dela</span></button>
+      <button class="action-btn"><i class="ti ti-bookmark"></i><span>Spara</span></button>
+    </div>
+    <div class="reel-content">
+      <div class="reel-user">
+        <div class="avatar" style="background:#3C3489;">MV</div>
+        <span class="username">mountain.vibes</span>
+        <button class="follow-btn">Följ</button>
+      </div>
+      <div class="caption">Toppen nådd efter 6 timmar. Utsikten var allt 🏔️✨</div>
+      <div class="tags">#vandring #berg #natur #äventyr</div>
+    </div>
+  </div>
+
+  <div class="reel" style="background:#0a0a0a;">
+    <div class="reel-bg">🎸</div>
+    <div class="center-emoji">🎸</div>
+    <div class="reel-actions">
+      <button class="action-btn" onclick="toggleLike(this,'5540')"><i class="ti ti-heart"></i><span id="l4">5540</span></button>
+      <button class="action-btn"><i class="ti ti-message-circle"></i><span>771</span></button>
+      <button class="action-btn"><i class="ti ti-send"></i><span>Dela</span></button>
+      <button class="action-btn"><i class="ti ti-bookmark"></i><span>Spara</span></button>
+    </div>
+    <div class="reel-content">
+      <div class="reel-user">
+        <div class="avatar" style="background:#712B13;">JB</div>
+        <span class="username">jbguitarist</span>
+        <button class="follow-btn">Följ</button>
+      </div>
+      <div class="caption">Ny original — inspelad i sovrumsstudion 🎶 Vad tycker du?</div>
+      <div class="tags">#musik #gitarr #original #indie</div>
+    </div>
+  </div>
+
+  <div class="reel" style="background:#080808;">
+    <div class="reel-bg">🌸</div>
+    <div class="center-emoji">🌸</div>
+    <div class="reel-actions">
+      <button class="action-btn" onclick="toggleLike(this,'2160')"><i class="ti ti-heart"></i><span id="l5">2160</span></button>
+      <button class="action-btn"><i class="ti ti-message-circle"></i><span>329</span></button>
+      <button class="action-btn"><i class="ti ti-send"></i><span>Dela</span></button>
+      <button class="action-btn"><i class="ti ti-bookmark"></i><span>Spara</span></button>
+    </div>
+    <div class="reel-content">
+      <div class="reel-user">
+        <div class="avatar" style="background:#993556;">SK</div>
+        <span class="username">stockholm.kyoto</span>
+        <button class="follow-btn">Följ</button>
+      </div>
+      <div class="caption">Körsbärsblomning i Tokyo 🌸 Magisk tid på året</div>
+      <div class="tags">#japan #sakura #vår #resor</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="progress-dots" id="dots">
+  <div class="dot active"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+  <div class="dot"></div>
+</div>
+
+<script>
+const container = document.getElementById('reels');
+const dots = document.querySelectorAll('.dot');
+let current = 0;
+
+container.addEventListener('scroll', () => {
+  const h = container.clientHeight;
+  const idx = Math.round(container.scrollTop / h);
+  if (idx !== current) {
+    dots[current].classList.remove('active');
+    current = idx;
+    dots[current].classList.add('active');
+  }
+});
+
+function toggleLike(btn, baseCount) {
+  const icon = btn.querySelector('i');
+  const span = btn.querySelector('span');
+  const liked = icon.classList.contains('ti-heart-filled');
+  if (liked) {
+    icon.className = 'ti ti-heart';
+    btn.classList.remove('liked');
+    span.textContent = parseInt(span.textContent) - 1;
+  } else {
+    icon.className = 'ti ti-heart-filled';
+    btn.classList.add('liked');
+    span.textContent = parseInt(span.textContent) + 1;
+  }
+}
+</script>

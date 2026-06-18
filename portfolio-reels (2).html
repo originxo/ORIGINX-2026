@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Portfolio — Videograf</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  .home-btn {
+  display: block;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 0.5px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+.home-btn:hover {
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+}
+
+/* Overlay-knapp i feeden */
+.home-btn--feed {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 100;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 0.5px solid rgba(255,255,255,0.12);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin: 0;
+  animation: slideInLeft 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.home-btn--feed:hover {
+  background: rgba(0,0,0,0.8);
+  transform: translateX(3px);
+  transition: all 0.2s;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Dölj overlay-knappen på desktop där sidebaren redan syns */
+@media (min-width: 769px) {
+  .home-btn--feed { display: none; }
+}
+
+.logo-link { display: block; margin-bottom: 67px; }
+.sidebar-logo { width: 120px; height: auto; display: block; }
+  
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+:root {
+  --bg:#080808; --surface:#111; --border:rgba(255,255,255,0.08);
+  --text:#f0ede8; --muted:rgba(240,237,232,0.45);
+  --accent:#ffffff; --accent-dim:rgba(200,169,110,0.15);
+}
+html,body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; height:100%; overflow:hidden; }
+
+.app { display:flex; height:100vh; max-width:1200px; margin:0 auto; }
+
+/* SIDEBAR */
+.sidebar {
+  width:280px; flex-shrink:0; border-right:0.5px solid var(--border);
+  display:flex; flex-direction:column; padding:48px 32px 32px; overflow-y:auto;
+}
+.brand-eyebrow { font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+.brand-name { font-family:'Playfair Display',serif; font-size:28px; font-weight:700; line-height:1.15; }
+.brand-tagline { margin-top:12px; font-size:12px; color:var(--muted); line-height:1.6; margin-bottom:48px; }
+
+.sidebar-nav { display:flex; flex-direction:column; gap:2px; margin-bottom:40px; }
+.nav-item {
+  display:flex; align-items:center; gap:12px; padding:10px 12px;
+  border-radius:8px; cursor:pointer; font-size:13px; color:var(--muted);
+  border:none; background:none; width:100%; text-align:left; transition:all 0.15s;
+}
+.nav-item:hover { background:rgba(255,255,255,0.04); color:var(--text); }
+.nav-item.active { background:var(--accent-dim); color:var(--accent); }
+.nav-dot { width:6px; height:6px; border-radius:50%; background:currentColor; flex-shrink:0; }
+
+.sidebar-stats { margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.stat-card { background:var(--surface); border:0.5px solid var(--border); border-radius:10px; padding:14px 12px; }
+.stat-num { font-size:20px; font-weight:600; color:var(--accent); line-height:1; margin-bottom:4px; }
+.stat-label { font-size:10px; color:var(--muted); letter-spacing:0.05em; }
+
+.contact-btn {
+  margin-top:16px; width:100%; padding:12px; background:var(--accent);
+  color:#080808; border:none; border-radius:8px; font-size:13px;
+  font-weight:600; cursor:pointer; transition:opacity 0.15s;
+}
+.contact-btn:hover { opacity:0.88; }
+
+/* FEED */
+.feed-wrap { flex:1; overflow-y:scroll; scroll-snap-type:y mandatory; scrollbar-width:none; position:relative; }
+.feed-wrap::-webkit-scrollbar { display:none; }
+
+/* REEL */
+.reel { height:100vh; scroll-snap-align:start; position:relative; overflow:hidden; background:#0a0a0a; display:flex; align-items:stretch; }
+.reel video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.reel::after {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.4) 40%, transparent 70%),
+              linear-gradient(to bottom, rgba(8,8,8,0.5) 0%, transparent 25%);
+  z-index:2; pointer-events:none;
+}
+
+/* Video placeholder (visas tills videon laddas) */
+.video-placeholder {
+  position:absolute; inset:0; background:#0a0a0a;
+  display:flex; align-items:center; justify-content:center;
+  z-index:1; pointer-events:none;
+}
+.video-placeholder svg { width:40px; height:40px; stroke:rgba(200,169,110,0.3); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+
+/* REEL CONTENT */
+.reel-body {
+  position:absolute; bottom:0; left:0; right:80px;
+  padding:40px 36px; z-index:3;
+}
+.reel-category {
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:10px; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:14px;
+}
+.reel-category::before { content:''; display:block; width:20px; height:1px; background:var(--accent); }
+.reel-title { font-family:'Playfair Display',serif; font-size:34px; font-weight:700; line-height:1.15; margin-bottom:12px; max-width:480px; }
+.reel-desc { font-size:13px; color:rgba(240,237,232,0.6); line-height:1.65; max-width:420px; margin-bottom:20px; }
+.reel-meta { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.meta-tag { font-size:11px; padding:5px 12px; border:0.5px solid rgba(255,255,255,0.15); border-radius:20px; color:var(--muted); }
+.reel-year { font-size:11px; color:var(--muted); margin-left:auto; }
+
+/* editable fields */
+[contenteditable] { outline:none; cursor:text; }
+[contenteditable]:hover { background:rgba(255,255,255,0.04); border-radius:4px; }
+[contenteditable]:focus { background:rgba(200,169,110,0.08); border-radius:4px; box-shadow:0 0 0 1px rgba(200,169,110,0.3); }
+[contenteditable]:empty::before { content:attr(data-placeholder); opacity:0.35; }
+
+/* SIDE ACTIONS */
+.reel-actions {
+  position:absolute; right:0; top:0; bottom:0; width:80px;
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:flex-end; padding-bottom:44px; gap:24px; z-index:3;
+}
+.act-btn { display:flex; flex-direction:column; align-items:center; gap:5px; background:none; border:none; cursor:pointer; }
+.act-icon {
+  width:44px; height:44px; border-radius:50%;
+  background:rgba(255,255,255,0.07); border:0.5px solid rgba(255,255,255,0.1);
+  display:flex; align-items:center; justify-content:center;
+  transition:background 0.15s, transform 0.1s; backdrop-filter:blur(6px);
+}
+.act-btn:active .act-icon { transform:scale(0.88); }
+.act-btn.saved .act-icon { background:var(--accent-dim); border-color:var(--accent); }
+.act-btn.saved .act-icon svg { stroke:var(--accent); }
+.act-label { font-size:10px; color:var(--muted); }
+.act-icon svg { width:18px; height:18px; stroke:rgba(240,237,232,0.8); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+
+/* ADD REEL BUTTON */
+.add-reel-btn {
+  height:100vh; scroll-snap-align:start; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:16px;
+  border:1.5px dashed rgba(255,255,255,0.08); cursor:pointer;
+  transition:background 0.2s;
+}
+.add-reel-btn:hover { background:rgba(200,169,110,0.04); }
+.add-reel-btn .add-circle {
+  width:64px; height:64px; border-radius:50%;
+  border:1.5px solid rgba(200,169,110,0.4);
+  display:flex; align-items:center; justify-content:center;
+}
+.add-reel-btn .add-circle svg { width:26px; height:26px; stroke:var(--accent); fill:none; stroke-width:1.8; stroke-linecap:round; }
+.add-reel-btn span { font-size:13px; color:var(--muted); }
+
+/* SCROLL HINT */
+.scroll-hint {
+  position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  z-index:3; opacity:0.4; animation:bounce 2s ease-in-out infinite; pointer-events:none;
+}
+.scroll-hint svg { width:16px; height:16px; stroke:var(--text); fill:none; stroke-width:2; stroke-linecap:round; }
+.scroll-hint span { font-size:9px; letter-spacing:0.15em; text-transform:uppercase; }
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+/* PROGRESS DOTS */
+.progress-dots { position:fixed; right:92px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:8px; z-index:50; }
+.pdot { width:3px; height:3px; border-radius:50%; background:rgba(255,255,255,0.25); transition:all 0.3s; cursor:pointer; }
+.pdot.active { background:var(--accent); height:20px; border-radius:2px; }
+
+/* TOAST */
+.toast {
+  position:fixed; bottom:32px; left:50%;
+  transform:translateX(-50%) translateY(12px);
+  background:rgba(20,20,20,0.95); border:0.5px solid var(--border);
+  color:var(--text); padding:10px 20px; border-radius:20px; font-size:12px;
+  opacity:0; transition:all 0.2s; z-index:200; white-space:nowrap; pointer-events:none;
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+@media(max-width:768px) {
+  .sidebar { display:none; }
+  .reel-title { font-size:26px; }
+  .reel-body { padding:28px 20px; right:68px; }
+  .progress-dots { right:74px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<a href="404.html" class="home-btn">
+  ← Startsida
+</a>
+ 
+  <!-- SIDEBAR -->
+ <aside class="sidebar">
+  <div>
+    <div class="brand-eyebrow"></div>
+    <a href="404.html" class="logo-link">
+  <img src="assets/img/logo-light.png" alt="ORIGIN X" class="sidebar-logo">
+</a>
+    <div class="brand-tagline" data-placeholder="Kort bio...">Kreativa reels som fångar uppmärksamhet och stärker ditt varumärke.</div>
+  </div>
+  <nav class="sidebar-nav" id="sideNav"></nav>
+  <div class="sidebar-stats">
+    <div class="stat-card"><div class="stat-num">48</div><div class="stat-label">Projekt</div></div>
+    <div class="stat-card"><div class="stat-num">12</div><div class="stat-label">År erfarenhet</div></div>
+    <div class="stat-card"><div class="stat-num">5</div><div class="stat-label">Platser</div></div>
+    <div class="stat-card"><div class="stat-num">230+</div><div class="stat-label">Kunder</div></div>
+  </div>
+  <a href="contact.html" target="_blank" class="contact-btn">Kontakta mig</a>
+</aside>
+  
+
+  <!-- FEED -->
+  <main class="feed-wrap" id="feed"></main>
+</div>
+
+<!-- DOTS -->
+<div class="progress-dots" id="dots"></div>
+<div class="toast" id="toastEl"></div>
+
+<script>
+// ─────────────────────────────────────────────────────────────
+//  LÄGG TILL DINA VIDEOR HÄR
+//  1. Kopiera din .mp4-fil till mappen  videos/
+//  2. Ange sökvägen i fältet  src  nedan
+//  3. Spara filen — feeden uppdateras automatiskt
+// ─────────────────────────────────────────────────────────────
+const PROJECTS = [
+  {
+    src: 'assets/vids/1920/download.mp4',          // ← sökväg till din videofil
+    category: 'Restaurangreels',                      // Kategori (valfritt)
+    title: 'Fräcka Fröken',                             // Projekttitel
+    desc: 'Cinematisk restaurangvideo med fokus på känsla, detaljer och upplevelse. Producerad för att skapa engagemang, stärka varumärket och attrahera fler kunder genom sociala medier.',
+    tags: ['Noorköping', 'Cinematik', 'Restaurang'],   // Taggar (valfritt)
+    year: '2024'
+  },
+  {
+    src: 'assets/vids/1920/dossier iiix.mp4',
+    category: 'Branding & Reklam',
+    title: 'DOSSIER PARFYM',
+    desc: 'Reklamfilm för DOSSIER PARFYM, skapad för att framhäva dofternas unika karaktär och väcka känslor. En visuell resa som fångar essensen av varje doft och inspirerar till upptäckarlust.',
+    tags: ['Cinematisk','Reklamfilm'],
+    year: '2025'
+  },
+  {
+    src: 'assets/vids/1920/download (1).mp4',
+    category: 'Shortstory restaurant',
+    title: 'Almousli',
+    desc: 'Kort cinematic reel producerad för Al Mosli Restaurang i Eskilstuna.',
+    tags: ['Eskilstuna', 'Cinematisk', 'Restaurang'],
+    year: '2026'
+  },
+  {
+    src: 'assets/vids/1920/download (2).mp4',
+    category: 'Kortfilm',
+    title: 'N.G.S NOIR GLOW SKIN',
+    desc: 'Aesthetics • Wellness • Estetik • Skönhet • Resultat • Välmående',
+    tags: ['Cinematisk','Reklamfilm'],
+    year: '2024'
+  },
+  // ── Lägg till fler projekt här ──────────────────────────
+  // {
+  //   src: 'videos/video-5.mp4',
+  //   category: 'Kategori',
+  //   title: 'Projekttitel',
+  //   desc: 'Beskrivning av projektet.',
+  //   tags: ['Tag1','Tag2','Tag3'],
+  //   year: '2025'
+  // },
+];
+
+const feed = document.getElementById('feed');
+const dotsEl = document.getElementById('dots');
+const navEl  = document.getElementById('sideNav');
+let current  = 0;
+
+function buildReels() {
+  feed.innerHTML = '';
+  dotsEl.innerHTML = '';
+  navEl.innerHTML  = '';
+
+  PROJECTS.forEach((p, i) => {
+    // reel
+    const sec = document.createElement('section');
+    sec.className = 'reel';
+    sec.dataset.idx = i;
+    // Escape src safely
+    const safeSrc = p.src ? p.src.replace(/"/g,'&quot;') : '';
+
+    sec.innerHTML = `
+      <video loop playsinline muted preload="none" ${safeSrc ? `src="${safeSrc}"` : ''}></video>
+
+      ${!safeSrc ? `<div class="video-placeholder">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+      </div>` : ''}
+
+      <div class="reel-body">
+        <div class="reel-category"  data-placeholder="Kategori">${p.category}</div>
+        <h2 class="reel-title"  data-placeholder="Projekttitel">${p.title}</h2>
+        <p class="reel-desc"  data-placeholder="Beskrivning av projektet...">${p.desc}</p>
+        <div class="reel-meta">
+          ${p.tags.map(t=>`<span class="meta-tag" >${t}</span>`).join('')}
+          <span class="reel-year" >${p.year}</span>
+        </div>
+      </div>
+
+      <div class="reel-actions">
+        <button class="act-btn" onclick="toggleSave(this)">
+          <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="act-label">Spara</span>
+        </button>
+        <button class="act-btn" onclick="showToast('Länk kopierad!')">
+          <div class="act-icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
+          <span class="act-label">Dela</span>
+        </button>
+        <button class="act-btn" onclick="playPause(${i})">
+          <div class="act-icon" id="playIcon${i}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></div>
+          <span class="act-label">Spela</span>
+        </button>
+      </div>
+      ${i === 0 ? '<div class="scroll-hint"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg><span>Scrolla</span></div>' : ''}
+    `;
+
+    // Preload metadata för nästa/föregående reel; lazy annars
+    const vid = sec.querySelector('video');
+    if (vid && vid.src) vid.preload = i === 0 ? 'auto' : 'none';
+
+    feed.appendChild(sec);
+
+    // dot
+    const d = document.createElement('div');
+    d.className = 'pdot' + (i===0?' active':'');
+    d.onclick = () => scrollToReel(i);
+    dotsEl.appendChild(d);
+
+    // nav item
+    const n = document.createElement('button');
+    n.className = 'nav-item' + (i===0?' active':'');
+    n.innerHTML = `<span class="nav-dot"></span> ${p.category}`;
+    n.onclick = () => scrollToReel(i);
+    navEl.appendChild(n);
+  });
+
+  // add new reel button
+  const addBtn = document.createElement('div');
+  addBtn.className = 'add-reel-btn';
+  addBtn.onclick = addReel;
+  feed.appendChild(addBtn);
+
+  initObserver();
+}
+
+function playPause(i) {
+  const reel  = feed.querySelectorAll('.reel')[i];
+  const video = reel.querySelector('video');
+  if (!video.src) { showToast('Ingen video angiven för detta projekt'); return; }
+  if (video.paused) { video.play().catch(()=>{}); } else { video.pause(); }
+}
+
+function addReel() {
+  PROJECTS.push({ category:'Ny kategori', title:'Nytt projekt', desc:'Beskriv ditt projekt här...', tags:['Format','Kamera','Kund'], year:'2024' });
+  buildReels();
+  setTimeout(() => scrollToReel(PROJECTS.length - 1), 100);
+}
+
+function scrollToReel(i) {
+  const r = feed.querySelectorAll('.reel')[i];
+  if (r) r.scrollIntoView({ behavior:'smooth' });
+}
+
+let observer;
+function initObserver() {
+  if (observer) observer.disconnect();
+  observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      current = +e.target.dataset.idx;
+      document.querySelectorAll('.pdot').forEach((d,i) => d.classList.toggle('active', i===current));
+      document.querySelectorAll('.nav-item').forEach((n,i) => n.classList.toggle('active', i===current));
+
+      // Spela aktiv video
+      const v = e.target.querySelector('video');
+      if (v && v.getAttribute('src')) {
+        v.preload = 'auto';
+        v.play().catch(()=>{});
+      }
+
+      // Pausa alla andra, preloada grannar
+      feed.querySelectorAll('.reel').forEach((r, i) => {
+        if (r === e.target) return;
+        const rv = r.querySelector('video');
+        if (!rv) return;
+        if (!rv.paused) rv.pause();
+        const diff = Math.abs(i - current);
+        rv.preload = diff === 1 ? 'metadata' : 'none';
+      });
+    });
+  }, { threshold:0.6 });
+
+  feed.querySelectorAll('.reel').forEach(r => observer.observe(r));
+}
+
+function toggleSave(btn) {
+  btn.classList.toggle('saved');
+  showToast(btn.classList.contains('saved') ? '🔖 Sparat!' : 'Borttaget');
+}
+
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toastEl');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+buildReels();
+</script>
+</body>
+</html>

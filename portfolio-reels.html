@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Portfolio — Videograf</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+:root {
+  --bg: #080808;
+  --surface: #111111;
+  --border: rgba(255,255,255,0.08);
+  --text: #f0ede8;
+  --muted: rgba(240,237,232,0.45);
+  --accent: #c8a96e;
+  --accent-dim: rgba(200,169,110,0.15);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── LAYOUT ── */
+.app {
+  display: flex;
+  height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  border-right: 0.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 48px 32px 32px;
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  margin-bottom: 48px;
+}
+.brand-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+}
+.brand-tagline {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 40px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--muted);
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  transition: all 0.15s;
+}
+.nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+.nav-item.active { background: var(--accent-dim); color: var(--accent); }
+.nav-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.sidebar-stats {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 12px;
+}
+.stat-num {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.contact-btn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 12px;
+  background: var(--accent);
+  color: #080808;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: opacity 0.15s;
+}
+.contact-btn:hover { opacity: 0.88; }
+
+/* ── FEED ── */
+.feed-wrap {
+  flex: 1;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  position: relative;
+}
+.feed-wrap::-webkit-scrollbar { display: none; }
+
+/* ── REEL ── */
+.reel {
+  height: 100vh;
+  scroll-snap-align: start;
+  position: relative;
+  overflow: hidden;
+  background: #0a0a0a;
+  display: flex;
+  align-items: stretch;
+}
+
+.reel video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* colour overlay per reel */
+.reel-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* gradient bottom */
+.reel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.4) 40%, transparent 70%),
+    linear-gradient(to bottom, rgba(8,8,8,0.5) 0%, transparent 25%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* placeholder bg when no video */
+.reel-placeholder-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 0;
+}
+.reel-placeholder-bg span {
+  font-size: 130px;
+  filter: blur(40px);
+  opacity: 0.25;
+  transform: scale(1.4);
+  user-select: none;
+}
+
+/* ── REEL CONTENT ── */
+.reel-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 80px;
+  padding: 40px 36px;
+  z-index: 3;
+}
+
+.reel-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.reel-category::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.reel-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 12px;
+  max-width: 480px;
+}
+
+.reel-desc {
+  font-size: 13px;
+  color: rgba(240,237,232,0.6);
+  line-height: 1.65;
+  max-width: 420px;
+  margin-bottom: 20px;
+}
+
+.reel-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.meta-tag {
+  font-size: 11px;
+  padding: 5px 12px;
+  border: 0.5px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+.reel-year {
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+/* ── SIDE ACTIONS ── */
+.reel-actions {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 44px;
+  gap: 24px;
+  z-index: 3;
+}
+
+.act-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.act-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+  border: 0.5px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, transform 0.1s;
+  backdrop-filter: blur(6px);
+}
+.act-btn:active .act-icon { transform: scale(0.88); }
+.act-btn.saved .act-icon { background: var(--accent-dim); border-color: var(--accent); }
+.act-btn.saved .act-icon svg { stroke: var(--accent); }
+.act-label {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+.act-icon svg {
+  width: 18px; height: 18px;
+  stroke: rgba(240,237,232,0.8);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── SCROLL HINT ── */
+.scroll-hint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 3;
+  opacity: 0.4;
+  animation: bounce 2s ease-in-out infinite;
+  pointer-events: none;
+}
+.scroll-hint svg { width: 16px; height: 16px; stroke: var(--text); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.scroll-hint span { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text); }
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+/* ── PROGRESS DOTS ── */
+.progress-dots {
+  position: fixed;
+  right: 92px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 50;
+}
+.pdot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.pdot.active {
+  background: var(--accent);
+  height: 20px;
+  border-radius: 2px;
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: rgba(20,20,20,0.95);
+  border: 0.5px solid var(--border);
+  color: var(--text);
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 12px;
+  opacity: 0;
+  transition: all 0.2s;
+  z-index: 200;
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: 0.03em;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .reel-title { font-size: 26px; }
+  .reel-body { padding: 28px 20px; right: 68px; }
+  .progress-dots { right: 74px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-eyebrow">Portfolio</div>
+      <div class="brand-name">Visual<br>Stories</div>
+      <div class="brand-tagline">Videograf &amp; filmskapare baserad i Stockholm. Berättar historier genom rörlig bild.</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" onclick="scrollTo(0)">
+        <span class="nav-dot"></span> Alla projekt
+      </button>
+      <button class="nav-item" onclick="scrollTo(1)">
+        <span class="nav-dot"></span> Dokumentär
+      </button>
+      <button class="nav-item" onclick="scrollTo(2)">
+        <span class="nav-dot"></span> Kommersiellt
+      </button>
+      <button class="nav-item" onclick="scrollTo(3)">
+        <span class="nav-dot"></span> Musikvideo
+      </button>
+      <button class="nav-item" onclick="scrollTo(4)">
+        <span class="nav-dot"></span> Kortfilm
+      </button>
+    </nav>
+
+    <div class="sidebar-stats">
+      <div class="stat-card">
+        <div class="stat-num">48</div>
+        <div class="stat-label">Projekt</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">12</div>
+        <div class="stat-label">År erfarenhet</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Priser</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Kunder</div>
+      </div>
+    </div>
+
+    <button class="contact-btn" onclick="toast('✉️ Öppnar kontaktformulär...')">Kontakta mig</button>
+  </aside>
+
+  <!-- ── FEED ── -->
+  <main class="feed-wrap" id="feed">
+
+    <!-- REEL 1 -->
+    <section class="reel" data-idx="0">
+      <!--
+        BYTA VIDEO: Lägg din videofil i samma mapp och skriv filnamnet nedan.
+        Exempel: src="mitt-projekt-1.mp4"
+      -->
+      <<a href="blog.html" class="tt-ppl-item">
+										<div class="tt-ppli-preview">
+											<div class="tt-ppli-preview-video">
+												<!-- Note: The recommended maximum image width is 800px -->
+												<video loop muted preload="metadata" poster="assets/vids/1920/black_white.jpg">
+													<source src="assets/vids/placeholder.mp4" data-src="assets/vids/1920/black_white.jpg" type="video/mp4">
+													<source src="assets/vids/placeholder.webm" data-src="assets/vids/1920/black_white.jpg" type="video/webm">
+												</video>
+											</div> <!-- /.tt-ppli-preview-video -->
+										</div> <!-- /.tt-ppli-preview -->
+      <div class="reel-actions">
+        <button class="act-btn" onclick="toggleSave(this)">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="act-label">Spara</span>
+        </button>
+        <button class="act-btn" onclick="toast('Länk kopierad!')">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </div>
+          <span class="act-label">Dela</span>
+        </button>
+        <button class="act-btn" onclick="toast('Öppnar projekt...')">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          </div>
+          <span class="act-label">Spela</span>
+        </button>
+      </div>
+      <div class="scroll-hint">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        <span>Scrolla</span>
+      </div>
+    </section>
+
+    <!-- REEL 2 -->
+    <section class="reel" data-idx="1">
+      <!-- BYTA VIDEO: src="ditt-projekt.mp4" -->
+      <video src="www\assets\vids\1920\ALL IN O .mp4"
+             muted loop playsinline preload="www\assets\vids\1920\ALL IN O .mp4"></video>
+      <div class="reel-placeholder-bg"><span>📺</span></div>
+      <div class="reel-tint" style="background:linear-gradient(135deg,rgba(30,60,120,0.08),transparent)"></div>
+      <div class="reel-body">
+        <div class="reel-category">Kommersiellt</div>
+        <h2 class="reel-title">Volvo — Beyond the Road</h2>
+        <p class="reel-desc">Reklamfilm för Volvos kampanj om hållbar mobilitet. Filmad på tre kontinenter under sex veckor med ett team på 18 personer.</p>
+        <div class="reel-meta">
+          <span class="meta-tag">60 sek</span>
+          <span class="meta-tag">Cinema DNG</span>
+          <span class="meta-tag">Volvo Cars</span>
+          <span class="reel-year">2023</span>
+        </div>
+      </div>
+      <div class="reel-actions">
+        <button class="act-btn" onclick="toggleSave(this)">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="act-label">Spara</span>
+        </button>
+        <button class="act-btn" onclick="toast('Länk kopierad!')">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </div>
+          <span class="act-label">Dela</span>
+        </button>
+        <button class="act-btn" onclick="toast('Öppnar projekt...')">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          </div>
+          <span class="act-label">Spela</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- REEL 3 -->
+    <section class="reel" data-idx="2">
+      <!-- BYTA VIDEO: src="ditt-projekt.mp4" -->
+      <video src="assets\vids\1920\ALL IN O .mp4"
+             muted loop playsinline preload="none"
+             style="filter:saturate(0.7) contrast(1.1);"></video>
+      <div class="reel-placeholder-bg"><span>🎵</span></div>
+      <div class="reel-tint" style="background:linear-gradient(135deg,rgba(120,30,80,0.08),transparent)"></div>
+      <div class="reel-body">
+        <div class="reel-category">Musikvideo</div>
+        <h2 class="reel-title">Håkan Hellström — Natt i Göteborg</h2>
+        <p class="reel-desc">Musikvideo filmad på en enda natt i Göteborgs gator med analogt 16mm-material. Fick pris för bästa regi vid Swedish Music Video Awards.</p>
+        <div class="reel-meta">
+          <span class="meta-tag">4 min</span>
+          <span class="meta-tag">16mm</span>
+          <span class="meta-tag">Warner Music</span>
+          <span class="reel-year">2023</span>
+        </div>
+      </div>
+      <div class="reel-actions">
+        <button class="act-btn" onclick="toggleSave(this)">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="act-label">Spara</span>
+        </button>
+        <button class="act-btn" onclick="toast('Länk kopierad!')">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </div>
+          <span class="act-label">Dela</span>
+        </button>
+        <button class="act-btn" onclick="toast('Öppnar projekt...')">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          </div>
+          <span class="act-label">Spela</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- REEL 4 -->
+    <section class="reel" data-idx="3">
+      <!-- BYTA VIDEO: src="ditt-projekt.mp4" -->
+      <video src="https://www.w3schools.com/html/movie.mp4"
+             muted loop playsinline preload="none"></video>
+      <div class="reel-placeholder-bg"><span>🎞️</span></div>
+      <div class="reel-tint" style="background:linear-gradient(135deg,rgba(10,80,40,0.08),transparent)"></div>
+      <div class="reel-body">
+        <div class="reel-category">Kortfilm</div>
+        <h2 class="reel-title">Den sista sommaren</h2>
+        <p class="reel-desc">Prisbelönt kortfilm om tre vänner och en sommar som förändrar allt. Visades på Göteborg Film Festival och Rotterdam International.</p>
+        <div class="reel-meta">
+          <span class="meta-tag">22 min</span>
+          <span class="meta-tag">Arri Alexa</span>
+          <span class="meta-tag">GFF 2024</span>
+          <span class="reel-year">2024</span>
+        </div>
+      </div>
+      <div class="reel-actions">
+        <button class="act-btn" onclick="toggleSave(this)">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="act-label">Spara</span>
+        </button>
+        <button class="act-btn" onclick="toast('Länk kopierad!')">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </div>
+          <span class="act-label">Dela</span>
+        </button>
+        <button class="act-btn" onclick="toast('Öppnar projekt...')">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          </div>
+          <span class="act-label">Spela</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- progress dots -->
+<div class="progress-dots" id="dots">
+  <div class="pdot active" onclick="scrollTo(0)"></div>
+  <div class="pdot" onclick="scrollTo(1)"></div>
+  <div class="pdot" onclick="scrollTo(2)"></div>
+  <div class="pdot" onclick="scrollTo(3)"></div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+<script>
+const feed   = document.getElementById('feed');
+const reels  = document.querySelectorAll('.reel');
+const dots   = document.querySelectorAll('.pdot');
+let current  = 0;
+
+// scroll-snap observer
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    const v = e.target.querySelector('video');
+    if (!v) return;
+    if (e.isIntersecting) {
+      v.play().catch(() => { v.muted = true; v.play(); });
+      current = +e.target.dataset.idx;
+      dots.forEach((d,i) => d.classList.toggle('active', i === current));
+    } else {
+      v.pause();
+    }
+  });
+}, { threshold: 0.6 });
+
+reels.forEach(r => io.observe(r));
+
+function scrollTo(idx) {
+  reels[idx].scrollIntoView({ behavior: 'smooth' });
+}
+
+function toggleSave(btn) {
+  btn.classList.toggle('saved');
+  toast(btn.classList.contains('saved') ? '🔖 Sparat!' : 'Borttaget från sparade');
+}
+
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toastEl');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>
