@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reels</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #000;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .phone-frame {
+    width: 390px;
+    height: 100vh;
+    max-height: 844px;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+  }
+
+  /* TOP NAV */
+  .top-nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 16px 20px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.5), transparent);
+  }
+  .top-nav h1 {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .top-nav button {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .top-nav svg { width: 26px; height: 26px; fill: #fff; }
+
+  /* FEED */
+  .feed {
+    width: 100%;
+    height: 100%;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+  }
+  .feed::-webkit-scrollbar { display: none; }
+
+  /* REEL */
+  .reel {
+    width: 100%;
+    height: 100vh;
+    max-height: 844px;
+    scroll-snap-align: start;
+    position: relative;
+    background: #111;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  /* VIDEO */
+  .reel video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* PLACEHOLDER (visas om ingen video) */
+  .reel-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+    user-select: none;
+  }
+
+  /* GRADIENT OVERLAY */
+  .reel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 50%),
+      linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* BOTTOM INFO */
+  .reel-info {
+    position: absolute;
+    bottom: 90px;
+    left: 16px;
+    right: 70px;
+    z-index: 2;
+  }
+  .reel-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .user-meta { display: flex; align-items: center; gap: 10px; }
+  .username { color: #fff; font-size: 14px; font-weight: 600; }
+  .follow-btn {
+    background: transparent;
+    border: 1.5px solid #fff;
+    color: #fff;
+    border-radius: 6px;
+    padding: 3px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .follow-btn:hover { background: rgba(255,255,255,0.15); }
+  .follow-btn.following {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.5);
+  }
+  .caption {
+    color: rgba(255,255,255,0.92);
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+  .tags { color: #60b4ff; font-size: 13px; }
+
+  /* AUDIO BAR */
+  .audio-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    color: rgba(255,255,255,0.75);
+    font-size: 12px;
+  }
+  .audio-disc {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #333;
+    border: 2px solid rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: spin 3s linear infinite;
+    font-size: 14px;
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* SIDE ACTIONS */
+  .reel-actions {
+    position: absolute;
+    right: 12px;
+    bottom: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    z-index: 2;
+  }
+  .action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+  .action-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .action-btn:active .action-icon { transform: scale(0.9); }
+  .action-icon svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .action-btn.liked .action-icon { background: rgba(255,50,90,0.25); }
+  .action-btn.liked .action-icon svg { stroke: #ff3259; fill: #ff3259; }
+  .action-label {
+    color: rgba(255,255,255,0.9);
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 100;
+    border-top: 0.5px solid rgba(255,255,255,0.1);
+  }
+  .nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px 16px;
+  }
+  .nav-btn svg { width: 24px; height: 24px; stroke: rgba(255,255,255,0.5); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .nav-btn.active svg { stroke: #fff; }
+  .nav-btn span { color: rgba(255,255,255,0.5); font-size: 10px; }
+  .nav-btn.active span { color: #fff; }
+
+  /* PROGRESS INDICATOR */
+  .progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(255,255,255,0.15);
+    z-index: 101;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #fff;
+    transition: width 0.1s linear;
+    width: 0%;
+  }
+
+  /* MUTE BUTTON */
+  .mute-btn {
+    position: absolute;
+    top: 60px;
+    right: 16px;
+    z-index: 50;
+    background: rgba(0,0,0,0.4);
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .mute-btn svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(30,30,30,0.95);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    opacity: 0;
+    transition: all 0.25s;
+    z-index: 200;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- TOP NAV -->
+  <div class="top-nav">
+    <h1>Reels</h1>
+    <button onclick="showToast('Kamera öppnas...')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- MUTE -->
+  <button class="mute-btn" id="muteBtn" onclick="toggleMute()">
+    <svg id="muteIcon" viewBox="0 0 24 24">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+    </svg>
+  </button>
+
+  <!-- FEED -->
+  <div class="feed" id="feed">
+
+    <!-- REEL 1 — byt src till din video -->
+    <div class="reel" data-index="0">
+      <video
+        src="https://www.w3schools.com/html/mov_bbb.mp4"
+        autoplay muted loop playsinline
+        preload="auto"
+      ></video>
+      <div class="reel-placeholder">🌊</div>
+      <div class="reel-info">
+        <div class="reel-user">
+          <div class="avatar" style="background:#185FA5;">OA</div>
+          <div class="user-meta">
+            <span class="username">ocean.adventures</span>
+            <button class="follow-btn" onclick="toggleFollow(this)">Följ</button>
+          </div>
+        </div>
+        <div class="caption">Morgondyk i det klaraste vattnet 💙 Ingenting slår känslan</div>
+        <div class="tags">#hav #dykning #natur</div>
+        <div class="audio-bar">
+          <div class="audio-disc">🎵</div>
+          <span>ocean waves — original ljud</span>
+        </div>
+      </div>
+      <div class="reel-actions">
+        <button class="action-btn liked" onclick="toggleLike(this)">
+          <div class="action-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <span class="action-label" data-count="1420">1 420</span>
+        </button>
+        <button class="action-btn" onclick="showToast('Kommentarer öppnas...')">
+          <div class="action-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="action-label">284</span>
+        </button>
+        <button class="action-btn" onclick="showToast('Delat!')">
+          <div class="action-icon">
+            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+          <span class="action-label">Dela</span>
+        </button>
+        <button class="action-btn" onclick="showToast('Sparad!')">
+          <div class="action-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="action-label">Spara</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- REEL 2 — byt src till din video -->
+    <div class="reel" data-index="1">
+      <video
+        src="https://www.w3schools.com/html/movie.mp4"
+        muted loop playsinline
+        preload="none"
+      ></video>
+      <div class="reel-placeholder">🍜</div>
+      <div class="reel-info">
+        <div class="reel-user">
+          <div class="avatar" style="background:#854F0B;">SF</div>
+          <div class="user-meta">
+            <span class="username">street.food.asia</span>
+            <button class="follow-btn" onclick="toggleFollow(this)">Följ</button>
+          </div>
+        </div>
+        <div class="caption">Hemlagad ramen på 3 timmar — värt varje sekund 🔥</div>
+        <div class="tags">#mat #ramen #japanskt #recept</div>
+        <div class="audio-bar">
+          <div class="audio-disc">🎵</div>
+          <span>kitchen sounds — lofi mix</span>
+        </div>
+      </div>
+      <div class="reel-actions">
+        <button class="action-btn" onclick="toggleLike(this)">
+          <div class="action-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <span class="action-label" data-count="3891">3 891</span>
+        </button>
+        <button class="action-btn" onclick="showToast('Kommentarer öppnas...')">
+          <div class="action-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="action-label">512</span>
+        </button>
+        <button class="action-btn" onclick="showToast('Delat!')">
+          <div class="action-icon">
+            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+          <span class="action-label">Dela</span>
+        </button>
+        <button class="action-btn" onclick="showToast('Sparad!')">
+          <div class="action-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="action-label">Spara</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- REEL 3 — byt src till din video -->
+    <div class="reel" data-index="2">
+      <video
+        src="https://www.w3schools.com/html/mov_bbb.mp4"
+        muted loop playsinline
+        preload="none"
+        style="filter: hue-rotate(60deg) saturate(1.3);"
+      ></video>
+      <div class="reel-placeholder">🏔️</div>
+      <div class="reel-info">
+        <div class="reel-user">
+          <div class="avatar" style="background:#3C3489;">MV</div>
+          <div class="user-meta">
+            <span class="username">mountain.vibes</span>
+            <button class="follow-btn" onclick="toggleFollow(this)">Följ</button>
+          </div>
+        </div>
+        <div class="caption">Toppen nådd efter 6 timmar. Utsikten var allt 🏔️✨</div>
+        <div class="tags">#vandring #berg #natur #äventyr</div>
+        <div class="audio-bar">
+          <div class="audio-disc">🎵</div>
+          <span>epic cinematic — youtube free</span>
+        </div>
+      </div>
+      <div class="reel-actions">
+        <button class="action-btn" onclick="toggleLike(this)">
+          <div class="action-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <span class="action-label" data-count="7203">7 203</span>
+        </button>
+        <button class="action-btn" onclick="showToast('Kommentarer öppnas...')">
+          <div class="action-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="action-label">943</span>
+        </button>
+        <button class="action-btn" onclick="showToast('Delat!')">
+          <div class="action-icon">
+            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </div>
+          <span class="action-label">Dela</span>
+        </button>
+        <button class="action-btn" onclick="showToast('Sparad!')">
+          <div class="action-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="action-label">Spara</span>
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /feed -->
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button class="nav-btn" onclick="showToast('Hem')">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Hem</span>
+    </button>
+    <button class="nav-btn" onclick="showToast('Sök')">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Sök</span>
+    </button>
+    <button class="nav-btn active">
+      <svg viewBox="0 0 24 24" stroke="white">
+        <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+      </svg>
+      <span style="color:#fff;">Reels</span>
+    </button>
+    <button class="nav-btn" onclick="showToast('Meddelanden')">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Chatt</span>
+    </button>
+    <button class="nav-btn" onclick="showToast('Profil')">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profil</span>
+    </button>
+  </div>
+
+</div><!-- /phone-frame -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const feed = document.getElementById('feed');
+  const reels = document.querySelectorAll('.reel');
+  const progressFill = document.getElementById('progressFill');
+  let muted = false;
+  let currentIndex = 0;
+
+  // Auto-play hantering vid scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const video = entry.target.querySelector('video');
+      if (!video) return;
+      if (entry.isIntersecting) {
+        video.muted = muted ? true : false;
+        video.play().catch(() => { video.muted = true; video.play(); });
+        currentIndex = parseInt(entry.target.dataset.index);
+        updateProgress(video);
+      } else {
+        video.pause();
+      }
+    });
+  }, { threshold: 0.7 });
+
+  reels.forEach(r => observer.observe(r));
+
+  // Progress bar
+  function updateProgress(video) {
+    progressFill.style.width = '0%';
+    video.addEventListener('timeupdate', () => {
+      if (video.duration) {
+        progressFill.style.width = (video.currentTime / video.currentTime) * 100 + '%';
+      }
+    });
+  }
+
+  // Mute toggle
+  function toggleMute() {
+    muted = !muted;
+    document.querySelectorAll('video').forEach(v => v.muted = muted);
+    document.getElementById('muteIcon').innerHTML = muted
+      ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+         <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>`
+      : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+         <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>`;
+  }
+
+  // Like toggle
+  function toggleLike(btn) {
+    const liked = btn.classList.toggle('liked');
+    const label = btn.querySelector('.action-label');
+    const count = parseInt(label.dataset.count) || parseInt(label.textContent.replace(/\s/g, ''));
+    label.dataset.count = count;
+    label.textContent = liked
+      ? (count + 1).toLocaleString('sv-SE')
+      : count.toLocaleString('sv-SE');
+    if (liked) showToast('❤️ Gillat!');
+  }
+
+  // Follow toggle
+  function toggleFollow(btn) {
+    const following = btn.classList.toggle('following');
+    btn.textContent = following ? 'Följer' : 'Följ';
+    if (following) showToast('✅ Följer nu!');
+  }
+
+  // Toast
+  let toastTimeout;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  // Swipe gesture (touch)
+  let touchStartY = 0;
+  feed.addEventListener('touchstart', e => touchStartY = e.touches[0].clientY, { passive: true });
+  feed.addEventListener('touchend', e => {
+    const diff = touchStartY - e.changedTouches[0].clientY;
+    if (Math.abs(diff) > 50) {
+      const dir = diff > 0 ? 1 : -1;
+      const next = Math.max(0, Math.min(reels.length - 1, currentIndex + dir));
+      reels[next].scrollIntoView({ behavior: 'smooth' });
+    }
+  }, { passive: true });
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!-- tjanster.html - TJÄNSTER (Services Page) -->
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EnklareBud erbjuder flexibla bud- och transportlösningar för privatpersoner och företag i Sverige. Se våra tjänster.">
+  <title>Våra tjänster – EnklareBud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Page Loader -->
+  <div class="page-loading">
+    <div class="page-loading__spinner"></div>
+  </div>
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="index.html" class="header__logo">
+        <svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#22c55e"/><path d="M8 16l4 4 12-12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Enklare<span>Bud</span>
+      </a>
+      <nav class="header__nav">
+        <ul class="header__links">
+          <li><a href="index.html" class="header__link">Hem</a></li>
+          <li><a href="tjanster.html" class="header__link active">Tjänster</a></li>
+          <li><a href="om.html" class="header__link">Om</a></li>
+          <li><a href="platser.html" class="header__link">Platser</a></li>
+          <li><a href="kontakt.html" class="header__link">Kontakt</a></li>
+        </ul>
+        <a href="kontakt.html" class="btn btn--primary header__cta">Begär Offert</a>
+      </nav>
+      <button class="hamburger" aria-label="Meny"><span class="hamburger__line"></span><span class="hamburger__line"></span><span class="hamburger__line"></span></button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu__overlay"></div>
+  <nav class="mobile-menu">
+    <ul class="mobile-menu__links">
+      <li><a href="index.html" class="mobile-menu__link">Hem</a></li>
+      <li><a href="tjanster.html" class="mobile-menu__link">Tjänster</a></li>
+      <li><a href="om.html" class="mobile-menu__link">Om oss</a></li>
+      <li><a href="platser.html" class="mobile-menu__link">Platser</a></li>
+      <li><a href="kontakt.html" class="mobile-menu__link">Kontakt</a></li>
+    </ul>
+    <a href="kontakt.html" class="btn btn--primary mobile-menu__cta">Begär Offert</a>
+  </nav>
+
+  <!-- ═══ PAGE HERO ═══ -->
+  <section class="page-hero">
+    <div class="page-hero__bg">
+      <div class="page-hero__shape page-hero__shape--1 parallax-element"></div>
+      <div class="page-hero__shape page-hero__shape--2 parallax-element"></div>
+    </div>
+    <div class="container">
+      <div class="page-hero__content">
+        <span class="section__label">Vad vi erbjuder</span>
+        <h1 class="page-hero__title">Våra tjänster</h1>
+        <p class="page-hero__subtitle">Flexibla bud- och transportlösningar för privatpersoner och företag i Sverige.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SERVICES GRID ═══ -->
+  <section class="section">
+    <div class="container">
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="card reveal stagger-1">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3 class="card__title">Akuta bud</h3>
+          <p class="card__text">När tiden är viktig hjälper vi dig med snabba budlösningar för brådskande leveranser.</p>
+        </div>
+        <!-- Service 2 -->
+        <div class="card reveal stagger-2">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <h3 class="card__title">Företagsleveranser</h3>
+          <p class="card__text">Smidiga transportlösningar för företag som behöver pålitliga och professionella leveranser.</p>
+        </div>
+        <!-- Service 3 -->
+        <div class="card reveal stagger-3">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h3 class="card__title">Privatleveranser</h3>
+          <p class="card__text">Vi hjälper privatpersoner att skicka paket, varor och mindre gods på ett enkelt sätt.</p>
+        </div>
+        <!-- Service 4 -->
+        <div class="card reveal stagger-4">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+          </div>
+          <h3 class="card__title">Paket &amp; mindre gods</h3>
+          <p class="card__text">Perfekt för mindre försändelser som behöver transporteras tryggt och effektivt.</p>
+        </div>
+        <!-- Service 5 -->
+        <div class="card reveal stagger-5">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3 class="card__title">Transport inom Sverige</h3>
+          <p class="card__text">Vi erbjuder lösningar för leveranser mellan olika städer och områden runtom i Sverige.</p>
+        </div>
+        <!-- Service 6 -->
+        <div class="card reveal stagger-6">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <h3 class="card__title">Offertförfrågningar</h3>
+          <p class="card__text">Skicka din förfrågan och få en tydlig offert utan kostnad eller förbindelse.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ HOW IT WORKS ═══ -->
+  <section class="section section--gray">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__label reveal">Process</span>
+        <h2 class="section__title reveal stagger-1">Så fungerar det</h2>
+        <p class="section__subtitle reveal stagger-2">Från förfrågan till leverans i tre enkla steg.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal stagger-1">
+          <div class="step__number">1</div>
+          <h3 class="step__title">Skicka din förfrågan</h3>
+          <p class="step__text">Beskriv vad som ska levereras, varifrån och vart.</p>
+        </div>
+        <div class="step reveal stagger-2">
+          <div class="step__number">2</div>
+          <h3 class="step__title">Få offert</h3>
+          <p class="step__text">Vi återkommer med en tydlig och kostnadsfri offert.</p>
+        </div>
+        <div class="step reveal stagger-3">
+          <div class="step__number">3</div>
+          <h3 class="step__title">Boka leverans</h3>
+          <p class="step__text">Välj den lösning som passar dig bäst och få din leverans utförd.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="cta-section">
+    <div class="cta-section__bg">
+      <div class="cta-section__shape cta-section__shape--1"></div>
+      <div class="cta-section__shape cta-section__shape--2"></div>
+    </div>
+    <div class="container">
+      <div class="cta-section__content reveal">
+        <h2 class="cta-section__title">Behöver du en snabb leverans?</h2>
+        <p class="cta-section__text">Skicka en förfrågan och få en kostnadsfri offert utan förbindelse.</p>
+        <a href="kontakt.html" class="btn btn--primary btn--large">Begär offert nu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#22c55e"/><path d="M8 16l4 4 12-12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Enklare<span>Bud</span>
+          </div>
+          <p class="footer__desc">Snabba, enkla och pålitliga budlösningar.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="footer__social" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="footer__social" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__heading">Sidor</h4>
+          <ul class="footer__links">
+            <li><a href="index.html" class="footer__link">Hem</a></li>
+            <li><a href="tjanster.html" class="footer__link">Tjänster</a></li>
+            <li><a href="om.html" class="footer__link">Om oss</a></li>
+            <li><a href="platser.html" class="footer__link">Platser</a></li>
+            <li><a href="kontakt.html" class="footer__link">Kontakt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Kontakt</h4>
+          <div class="footer__contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>0760 77 75 77</span>
+          </div>
+          <div class="footer__contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Hejargatan 1,<br>632 22 Eskilstuna</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2024 EnklareBud. Alla rättigheter förbehållna.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
